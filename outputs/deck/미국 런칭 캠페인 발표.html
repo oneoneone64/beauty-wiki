@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>랩시카 미국 런칭 캠페인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gothic+A1:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* === BASE: 창 전체 배경 + 16:9 콘텐츠 영역 === */
+:root{--bg:#E6EBDD;--card:#FBF8F1;--ink:#1F2A1C;--sub:#4C5844;--sage:#A3B18A;--deep:#3E5236;--point:#D0502B;--s:1;--ox:0px;--oy:0px;
+  --title:'Gowun Batang','Nanum Myeongjo',serif;--body:'Gothic A1','Malgun Gothic',sans-serif;--num:'Fraunces',Georgia,serif}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--body);word-break:keep-all}
+h1,h2,p{margin:0}
+.slide{position:fixed;inset:0;overflow:hidden;background:var(--bg);visibility:hidden;opacity:0;pointer-events:none}
+.slide.active{visibility:visible;opacity:1;pointer-events:auto}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transform:translate(var(--ox),var(--oy)) scale(var(--s));z-index:2;pointer-events:none}
+.stage>*{pointer-events:auto}
+img{display:block;object-fit:cover}
+.a{position:absolute;box-sizing:border-box}
+
+/* === 창 끝까지 닿는 이미지 === */
+/* 표지: 왼쪽 창 끝까지. 좁은 창에서는 병 3개가 다 보이도록 사진 높이를 줄이고 위아래를 사진의 벽·바닥 색으로 잇는다 */
+.bleed-left{position:absolute;left:0;top:0;height:100%;width:calc(var(--ox) + 1000px*var(--s));display:flex;align-items:center;background:linear-gradient(#F0E4D6 50%,#BCBCA6 50%)}
+.bleed-left img{width:100%;height:min(100%,calc((var(--ox) + 1000px*var(--s)) * 1.1))}
+.bleed-left.fade img{-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
+.bleed-target{position:absolute;left:0;top:calc(var(--oy) + 270px*var(--s));height:calc(660px*var(--s));width:calc(var(--ox) + 1240px*var(--s));object-position:50% 30%}
+
+/* === 공통 타이포 === */
+.title{position:absolute;left:120px;top:70px;font:700 70px/1.3 var(--title);white-space:nowrap}
+.head{position:absolute;left:124px;top:178px;font:500 36px/1.4 var(--body);color:var(--sub);white-space:nowrap}
+.src{position:absolute;left:124px;top:1032px;font:400 18px var(--body);color:#5F6857;white-space:nowrap}
+.page{position:absolute;right:100px;top:1028px;font:600 22px var(--num);color:#5F6857}
+.n{font-family:var(--num);font-weight:600;font-variant-numeric:lining-nums}
+.pt{color:var(--point)}
+.tag{display:inline-block;font:700 19px var(--body);padding:5px 14px;border-radius:99px;background:var(--deep);color:#fff;white-space:nowrap}
+.tag.open{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--sage)}
+.card{background:var(--card);border-radius:18px;overflow:hidden}
+
+/* === 1장 표지 === */
+.cover h1{position:absolute;left:1100px;top:250px;font:700 108px/1.28 var(--title)}
+.cover .head{left:1104px;top:740px;font-size:32px}
+.cover .head .n{font-size:50px}
+.cover .team{position:absolute;left:1104px;top:860px;font:700 24px var(--body);color:#fff;background:var(--deep);padding:16px 30px;border-radius:6px}
+.cover .src{left:1104px}
+
+/* === 2장 타깃 === */
+.who{left:120px;top:948px;width:1100px;font:800 34px var(--body)}
+.stat{left:1350px;width:470px;height:215px;border-top:3px solid var(--sage);padding-top:8px}
+.stat .n{font-size:126px;line-height:1.15;color:var(--point);display:block}
+.stat p{font:500 28px var(--body)}
+
+/* === 3장 메시지 === */
+.center{left:0;width:1920px;text-align:center}
+.msg .title,.msg .head{left:0;width:1920px;text-align:center}
+.copy{top:272px;font:700 68px/1.4 var(--title)}
+.key{top:842px;width:520px;height:155px;border-top:3px solid var(--sage);text-align:center;padding-top:18px}
+.key b{display:block;font:800 40px var(--body);margin-bottom:10px}
+.key span{font:500 27px var(--body);color:var(--sub)}
+.key .n{font-size:44px;color:var(--point)}
+
+/* === 4장 크리에이터 카드 === */
+.group{top:262px;height:48px;border-radius:99px;text-align:center;font:800 24px/48px var(--body)}
+.group.yes{left:128px;width:956px;background:var(--point);color:#fff}
+.group.no{left:1164px;width:628px;box-shadow:inset 0 0 0 3px #8B9284;color:#4F564A}
+.cr{top:326px;width:300px;height:612px;border:4px solid var(--point)}
+.cr.out{border-color:#A9AFA1}
+.cr img{width:292px;height:292px}
+.cr h2{font:800 25px var(--body);padding:16px 18px 6px}
+.cr dl{margin:0;padding:0 18px}
+.cr dl div{display:flex;justify-content:space-between;align-items:baseline;height:62px;border-bottom:1px solid #DADFCF}
+.cr dt{font:500 20px var(--body);color:var(--sub)}
+.cr dd{margin:0;font:600 40px/62px var(--num)}
+.cr.in dd:last-child,.cr.in dl div:last-child dd{color:var(--point)}
+.cr p{padding:18px;font:700 21px var(--body);white-space:nowrap}
+.total{top:952px;font:700 30px var(--body)}
+.total .n{font-size:44px;color:var(--point)}
+
+/* === 5장 채널 흐름 === */
+.step{top:302px;width:384px;height:636px;border:3px solid transparent}
+.step.open{border:3px dashed #8B9284}
+.step img{width:378px;height:284px}
+.step .in{padding:22px 24px;text-align:center}
+.step h2{font:800 30px var(--body)}
+.step .big{font:600 92px/1.35 var(--num);color:var(--point);white-space:nowrap}
+.step .big small{font:800 40px var(--body)}
+.step p{font:500 23px var(--body);color:var(--sub);margin-bottom:22px;white-space:nowrap}
+.arrow{top:420px;width:48px;text-align:center;font:600 46px var(--num);color:var(--deep)}
+
+/* === 6장 예산 === */
+.sum{left:120px;top:370px;width:640px}
+.sum .n{display:block;font-size:188px;line-height:1.15;color:var(--point);white-space:nowrap}
+.sum p{font:700 32px var(--body);margin-top:26px}
+.row{left:800px;width:1020px;height:156px;display:flex;align-items:center;gap:28px}
+.row img{width:184px;height:138px;border-radius:14px;flex:none}
+.row .mid{width:600px;flex:none}
+.row b{display:block;font:800 28px var(--body);margin-bottom:14px}
+.row i{display:block;height:38px;border-radius:6px;background:var(--deep)}
+.row .n{font-size:58px;margin-left:auto}
+
+/* === 7장 일정 === */
+.date{left:120px;top:262px;width:816px;height:216px;background:var(--card);border-radius:14px;text-align:center;font:600 176px/216px var(--num);color:var(--point)}
+.why{left:984px;width:816px;height:104px;background:var(--card);border-radius:14px;border-left:8px solid var(--deep);padding:12px 0 0 34px}
+.why b{display:block;font:800 34px var(--body);margin-bottom:4px}
+.why span{font:500 27px var(--body);color:var(--sub)}
+.line{left:120px;top:748px;width:1680px;height:4px;background:var(--sage)}
+.mile{top:506px;width:384px;text-align:center}
+.mile .ph{display:flex;gap:8px;height:216px}
+.mile .ph img{flex:1;min-width:0;height:216px;border-radius:14px}
+.mile .dot{width:20px;height:20px;border-radius:50%;background:var(--deep);margin:14px auto 4px}
+.mile .n{display:block;font-size:52px;line-height:1.25}
+.mile p{font:500 24px var(--body)}
+.mile.key-day .ph{outline:6px solid var(--point);outline-offset:4px;border-radius:14px}
+.mile.key-day .dot{background:var(--point);transform:scale(1.5)}
+.mile.key-day .n{color:var(--point);font-size:62px;line-height:1.05}
+.mile.key-day p{font-weight:800}
+.ask{top:902px;width:816px;height:100px;background:var(--deep);color:#fff;border-radius:14px;display:flex;align-items:center;gap:28px;padding:0 32px;font:700 30px var(--body)}
+.ask .n{font-size:52px;width:110px}
+
+/* === 8장 결정 카드 === */
+.dc{width:820px;height:344px;display:flex;gap:34px;padding:22px}
+.dc img{width:300px;height:300px;border-radius:12px;flex:none}
+.dc .who2{display:flex;justify-content:space-between;align-items:center;font:700 22px var(--body);color:var(--sub);height:38px}
+.dc .txt{flex:1}
+.dc .big{display:block;font:600 100px/1.35 var(--num);color:var(--point)}
+.dc h2{font:800 32px var(--body);margin-bottom:12px}
+.dc p{font:500 23px var(--body);color:var(--sub);white-space:nowrap}
+
+/* === 등장: 타이틀 → 헤드메시지 → 이미지(카드) → 본문 === */
+.t,.h,.i,.b{opacity:0}
+.active .t,.active .h,.active .i,.active .b{animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.active .t{animation-delay:.05s}
+.active .h{animation-delay:.3s}
+.active .i{animation-delay:.6s}
+.active .b{animation-delay:.95s}
+@keyframes rise{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.t,.h,.i,.b{opacity:1;animation:none!important}}
+[contenteditable="true"] .stage{outline:2px dashed var(--point)}
+</style>
+</head>
+<body>
+
+<!-- ===== 1. 표지 ===== -->
+<section class="slide cover">
+  <div class="bleed-left i"><img src="../../raw/images/제품 라인업 촬영컷.png" alt="랩시카 제품 3종"></div>
+  <div class="stage">
+    <h1 class="t">랩시카<br>미국 런칭<br>캠페인</h1>
+    <p class="head h">민감 피부를 위한 진정 <span class="n pt">3</span>종, 미국으로</p>
+    <p class="team b">글로벌마케팅팀</p>
+    <p class="src b">출처 · 2026-03-23 타깃·라인업 회의록</p>
+    <span class="page">1</span>
+  </div>
+</section>
+
+<!-- ===== 2. 타깃 고객 ===== -->
+<section class="slide">
+  <img class="bleed-target i" src="../../raw/images/타깃 고객 장면.png" alt="밤에 휴대폰으로 스킨케어 영상을 보는 고객">
+  <div class="stage">
+    <h1 class="title t">성분부터 보는 민감 피부 고객</h1>
+    <p class="head h">예민해서, 새 브랜드는 성분부터 본다</p>
+    <p class="a who b">20~34세 · 민감 피부 · 밤, 숏폼 시청</p>
+    <div class="a stat b" style="top:278px"><span class="n">58%</span><p>스스로 민감 피부</p></div>
+    <div class="a stat b" style="top:506px"><span class="n">47%</span><p>숏폼에서 정보 탐색</p></div>
+    <div class="a stat b" style="top:734px"><span class="n">68%</span><p>마켓플레이스에서 스킨케어 구매</p></div>
+    <p class="src b">출처 · 2026-03-23 타깃·라인업 회의록, 2026-03-30 설문(미국 20~34세 500명, 정보 탐색은 복수 응답)</p>
+    <span class="page">2</span>
+  </div>
+</section>
+
+<!-- ===== 3. 핵심 메시지 ===== -->
+<section class="slide msg">
+  <div class="stage">
+    <h1 class="title t">성분이 보이는 비건 진정</h1>
+    <p class="head h">성분이 보이는 진정</p>
+    <img class="a i" style="left:610px;top:402px;width:700px;height:394px;border-radius:18px" src="../../raw/images/제품 라인업 촬영컷.png" alt="랩시카 제품 3종">
+    <p class="a center copy b">“예민한 피부니까, <span class="pt">성분부터</span> 보여드립니다”</p>
+    <div class="a key b" style="left:140px"><b>진정</b><span>카밍 라인 3종</span></div>
+    <div class="a key b" style="left:700px"><b>성분 투명성</b><span>쉬운 전성분 설명</span></div>
+    <div class="a key b" style="left:1260px"><b>비건</b><span><em class="n" style="font-style:normal">62%</em> 표시 보고 구매 고려</span></div>
+    <p class="src b">출처 · 2026-03-30 현지 소비자 설문, 미국 스킨케어 시장 조사 보고서(2026-03), 2026-04-22 성분·라벨 규정 확인 메일</p>
+    <span class="page">3</span>
+  </div>
+</section>
+
+<!-- ===== 4. 인플루언서 ===== -->
+<section class="slide">
+  <div class="stage">
+    <h1 class="title t">타깃에 맞춘 크리에이터 3인</h1>
+    <p class="head h">규모보다 타깃 적합성</p>
+    <div class="a group yes b">추천 조합</div>
+    <div class="a group no b">제외</div>
+    <article class="a card cr in i" style="left:128px"><img src="../../raw/images/크리에이터 A 프로필.png" alt="크리에이터 A"><h2>A · 민감 피부 루틴</h2><dl><div><dt>팔로워</dt><dd>82만</dd></div><div><dt>참여율</dt><dd>4.1%</dd></div><div><dt>1건 비용</dt><dd>$18K</dd></div></dl><p>타깃 일치</p></article>
+    <article class="a card cr in i" style="left:456px"><img src="../../raw/images/크리에이터 D 프로필.png" alt="크리에이터 D"><h2>D · 성분 분석</h2><dl><div><dt>팔로워</dt><dd>18만</dd></div><div><dt>참여율</dt><dd>8.5%</dd></div><div><dt>1건 비용</dt><dd>$6K</dd></div></dl><p>성분 신뢰</p></article>
+    <article class="a card cr in i" style="left:784px"><img src="../../raw/images/크리에이터 E 프로필.png" alt="크리에이터 E"><h2>E · LA 라이프스타일</h2><dl><div><dt>팔로워</dt><dd>60만</dd></div><div><dt>참여율</dt><dd>3.4%</dd></div><div><dt>1건 비용</dt><dd>$14K</dd></div></dl><p>팝업 연계</p></article>
+    <article class="a card cr out i" style="left:1164px"><img src="../../raw/images/크리에이터 B 프로필.png" alt="크리에이터 B"><h2>B · 남성 스킨케어</h2><dl><div><dt>팔로워</dt><dd>45만</dd></div><div><dt>참여율</dt><dd>6.3%</dd></div><div><dt>1건 비용</dt><dd>$11K</dd></div></dl><p>남성 타깃 논의 없음</p></article>
+    <article class="a card cr out i" style="left:1492px"><img src="../../raw/images/크리에이터 C 프로필.png" alt="크리에이터 C"><h2>C · K-뷰티 리뷰</h2><dl><div><dt>팔로워</dt><dd>120만</dd></div><div><dt>참여율</dt><dd>2.2%</dd></div><div><dt>1건 비용</dt><dd>$26K</dd></div></dl><p>참여율 낮고 타깃 넓음</p></article>
+    <p class="a center total b">추천 3인 각 1건 <span class="n">$38K</span> · 2차 활용권 별도</p>
+    <p class="src b">출처 · 인플루언서 대행사 제안서(브릿지웨이브, 2026-04-15), 2026-03-23 타깃·라인업 회의록</p>
+    <span class="page">4</span>
+  </div>
+</section>
+
+<!-- ===== 5. 채널 ===== -->
+<!-- 발표 멘트: 리뷰 50건 미만 신규 제품은 전환이 낮아, 체험단 외 리뷰 확보가 과제 -->
+<section class="slide">
+  <div class="stage">
+    <h1 class="title t">숏폼에서 매장까지 구매 여정</h1>
+    <p class="head h">온라인에서 시작해 매장으로 넓힌다</p>
+    <article class="a card step i" style="left:120px"><img src="../../raw/images/크리에이터 A 프로필.png" alt="숏폼 촬영" style="object-position:50% 40%"><div class="in"><h2>1 발견 · 숏폼</h2><div class="big">47%</div><p>정보 탐색 경로</p><span class="tag">결정</span></div></article>
+    <article class="a card step i" style="left:552px"><img src="../../raw/images/제품 라인업 촬영컷.png" alt="제품 라인업"><div class="in"><h2>2 구매 · 마켓플레이스</h2><div class="big">30<small>개</small></div><p>리뷰 체험단 제품 한도</p><span class="tag">결정</span></div></article>
+    <article class="a card step i" style="left:984px"><img src="../../raw/images/LA 팝업 공간 시안.png" alt="LA 팝업 공간"><div class="in"><h2>3 체험 · LA 팝업</h2><div class="big">6,000<small>명</small></div><p>10일 방문 목표 · 예산 확정 전제</p><span class="tag">결정</span></div></article>
+    <article class="a card step open i" style="left:1416px"><img src="../../raw/images/LA 팝업 공간 시안.png" alt="매장 체험" style="object-position:75% 50%"><div class="in"><h2>4 확장 · 편집숍</h2><div class="big">40<small>개</small></div><p>온라인 3개월 실적 후 판단</p><span class="tag open">미확정</span></div></article>
+    <span class="a arrow b" style="left:504px">→</span><span class="a arrow b" style="left:936px">→</span><span class="a arrow b" style="left:1368px">→</span>
+    <p class="src b">출처 · 2026-03-30 설문, 2026-04-06 가격·채널 회의록, 04-08 입점 조건 메일, 04-20 바이어 미팅록, 04-21 팝업 회의록</p>
+    <span class="page">5</span>
+  </div>
+</section>
+
+<!-- ===== 6. 예산 ===== -->
+<!-- 발표 멘트: 팝업 견적 $68K로 배분 $70K 대비 여유 $2K. 추천 3인 각 1건은 $38K이며 콘텐츠 건수는 미정 -->
+<section class="slide">
+  <div class="stage">
+    <h1 class="title t">검토용 1년차 마케팅 예산</h1>
+    <p class="head h">$300K를 네 곳에 나눈다</p>
+    <div class="a sum b"><span class="n">$300K</span><p><span class="tag open">검토용</span>　6월 경영회의 확정</p></div>
+    <div class="a row i" style="top:276px"><img src="../../raw/images/크리에이터 D 프로필.png" alt="인플루언서" style="object-position:50% 25%"><div class="mid"><b>인플루언서</b><i style="width:600px"></i></div><span class="n">$120K</span></div>
+    <div class="a row i" style="top:462px"><img src="../../raw/images/타깃 고객 장면.png" alt="숏폼 광고"><div class="mid"><b>숏폼 광고</b><i style="width:400px"></i></div><span class="n">$80K</span></div>
+    <div class="a row i" style="top:648px"><img src="../../raw/images/LA 팝업 공간 시안.png" alt="LA 팝업"><div class="mid"><b>LA 팝업</b><i style="width:350px"></i></div><span class="n">$70K</span></div>
+    <div class="a row i" style="top:834px"><img src="../../raw/images/제품 라인업 촬영컷.png" alt="마켓플레이스 광고"><div class="mid"><b>마켓플레이스 광고</b><i style="width:150px"></i></div><span class="n">$30K</span></div>
+    <p class="src b">출처 · 2026-03-16 본부장 메일, 2026-04-21 팝업 콘셉트 회의록</p>
+    <span class="page">6</span>
+  </div>
+</section>
+
+<!-- ===== 7. 일정 ===== -->
+<!-- 발표 멘트: 10/6이 가장 안전한 일정입니다. 기존 목표 9/15는 생산이 3주 밀려 빠듯합니다. 확정해 주시면 티저와 팝업 일정을 맞추겠습니다 -->
+<section class="slide">
+  <div class="stage">
+    <h1 class="title t">10/6 출시 확정 지원 요청</h1>
+    <p class="head h">10월 6일이 최적, 출시를 지원해 주십시오</p>
+    <div class="a date b">10/6</div>
+    <div class="a why b" style="top:262px"><b>라벨 수정 3주 반영</b><span>생산 6/1 착수</span></div>
+    <div class="a why b" style="top:374px"><b>9/15보다 안전</b><span>입고(8/21) 후 출시까지 46일</span></div>
+    <div class="a line i"></div>
+    <div class="a mile i" style="left:120px"><div class="ph"><img src="../../raw/images/제품 라인업 촬영컷.png" alt="제품"></div><div class="dot"></div><span class="n">~8/21</span><p>생산·선적 후 입고</p></div>
+    <div class="a mile i" style="left:552px"><div class="ph"><img src="../../raw/images/타깃 고객 장면.png" alt="타깃 고객"></div><div class="dot"></div><span class="n">9/22</span><p>제품 발송 · 티저 숏폼</p></div>
+    <div class="a mile key-day i" style="left:984px"><div class="ph"><img src="../../raw/images/크리에이터 A 프로필.png" alt="크리에이터 A"><img src="../../raw/images/크리에이터 D 프로필.png" alt="크리에이터 D"></div><div class="dot"></div><span class="n">10/6</span><p>A·D 루틴 영상 · 리뷰 체험단</p></div>
+    <div class="a mile i" style="left:1416px"><div class="ph"><img src="../../raw/images/크리에이터 E 프로필.png" alt="크리에이터 E"><img src="../../raw/images/LA 팝업 공간 시안.png" alt="LA 팝업"></div><div class="dot"></div><span class="n">10/20~29</span><p>팝업 · E 방문 영상, 오픈 행사</p></div>
+    <div class="a ask b" style="left:120px"><span class="n">5월</span>본부 회의에서 출시일 10/6 확정</div>
+    <div class="a ask b" style="left:984px"><span class="n">6월</span>경영회의에서 마케팅 예산 확정</div>
+    <p class="src b">출처 · 2026-04-27 출시 준비 채널 대화, 04-22 규정 메일, 04-21 팝업 회의록, 03-16 본부장 메일, 대행사 제안서</p>
+    <span class="page">7</span>
+  </div>
+</section>
+
+<!-- ===== 8. 결정 요청 ===== -->
+<section class="slide">
+  <div class="stage">
+    <h1 class="title t">본부장 결정 요청 4건</h1>
+    <p class="head h">오늘 네 가지를 정해 주십시오</p>
+    <article class="a card dc i" style="left:120px;top:272px"><img src="../../raw/images/제품 라인업 촬영컷.png" alt="제품"><div class="txt"><div class="who2">본부장 · 5월 본부 회의<span class="tag open">미확정</span></div><span class="big">10/6</span><h2>출시일</h2><p>티저·팝업 날짜가 정해짐</p></div></article>
+    <article class="a card dc i" style="left:980px;top:272px"><img src="../../raw/images/제품 라인업 촬영컷.png" alt="세럼"><div class="txt"><div class="who2">본부장 승인 요청<span class="tag open">미확정 · 잠정 $24</span></div><span class="big">$26</span><h2>세럼 30ml 가격</h2><p>바이어 요구 $28에는 미달</p></div></article>
+    <article class="a card dc i" style="left:120px;top:656px"><img src="../../raw/images/LA 팝업 공간 시안.png" alt="LA 팝업"><div class="txt"><div class="who2">경영회의 · 6월<span class="tag open">검토용</span></div><span class="big">$300K</span><h2>1년차 마케팅 예산</h2><p>팝업 진행의 전제</p></div></article>
+    <article class="a card dc i" style="left:980px;top:656px"><img src="../../raw/images/크리에이터 A 프로필.png" alt="크리에이터 A"><div class="txt"><div class="who2">본부장 승인 요청<span class="tag open">미확정</span></div><span class="big">$38K</span><h2>크리에이터 A·D·E</h2><p>선정 후 발송·티저 준비</p></div></article>
+    <p class="src b">출처 · 2026-04-27 채널 대화, 04-20 바이어 미팅록, 03-16 본부장 메일, 04-21 팝업 회의록, 대행사 제안서, 세럼 가격 시나리오 비교</p>
+    <span class="page">8</span>
+  </div>
+</section>
+
+<script>
+/* === 화면 맞춤 + 넘기기 (←→ Space PageUp/Down Home End, 클릭, 스와이프, E: 글자 편집, Ctrl+S: 저장) === */
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080),r=document.documentElement.style;
+  r.setProperty('--s',s);r.setProperty('--ox',(innerWidth-1920*s)/2+'px');r.setProperty('--oy',(innerHeight-1080*s)/2+'px');
+  const c=document.querySelector('.bleed-left');c.classList.toggle('fade',c.firstElementChild.offsetHeight<innerHeight-2);}
+function go(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach((el,i)=>el.classList.toggle('active',i===cur));history.replaceState(null,'','#'+(cur+1));}
+const editing=()=>document.body.contentEditable==='true';
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'}));a.download='미국 런칭 캠페인 발표.html';a.click();return;}
+  if(e.key==='Escape'&&editing()){document.body.contentEditable='false';return;}
+  if(editing())return;
+  if(e.code==='KeyE'){e.preventDefault();document.body.contentEditable='true';return;}
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1);}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1);}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+});
+addEventListener('click',e=>{if(!editing())go(cur+(e.clientX<innerWidth/3?-1:1));});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){e.preventDefault();go(cur+(d<0?1:-1));}});
+addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
+<!--
+## 근거로 쓴 위키 노트
+
+- 원본 요약: [[2026-03-16 본부장 메일 - 진출 검토 지시 요약]] · [[2026-03-23 타깃·라인업 회의록 요약]] · [[2026-03-30 현지 소비자 설문 결과 요약]] · [[2026-04-06 가격·채널 회의록 요약]] · [[2026-04-08 마켓플레이스 입점 조건 메일 요약]] · [[2026-04-20 바이어 미팅록 - 뷰티 편집숍 체인 요약]] · [[2026-04-21 팝업 콘셉트 회의록 요약]] · [[2026-04-22 성분·라벨 규정 확인 메일 요약]] · [[2026-04-27 출시 준비 채널 대화 요약]] · [[미국 스킨케어 시장 조사 보고서 요약]] · [[인플루언서 대행사 제안서 요약]] · [[캠페인 이미지 모음 요약]]
+- 주제·비교: [[타깃 고객]] · [[마케팅 예산]] · [[세럼 가격 시나리오 비교]]
+-->
