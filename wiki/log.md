@@ -31,3 +31,4 @@ sources: []
 - 2026-12-22 | 산출물 | 발표 웹 슬라이드 확정, 공유용 아티팩트 생성(나만 보기) → https://claude.ai/artifact/BVzjXVbxyzVZQhShJ4FuWh
 - 2026-12-22 | 산출물 | 발표 웹 슬라이드를 PPT(8장, 페이드 애니메이션)로 저장 → outputs/deck/미국 런칭 캠페인 발표.pptx
 - 2026-12-22 | 산출물 | 미국 출시 준비 흐름 비교도(처음 계획 vs 라벨 지연 반영) 제작 → outputs/visuals/미국 출시 준비 흐름 비교.html
+- 2026-12-22 | 산출물 | 1년차 마케팅 예산 배분 인포그래픽(검토용) 제작 → outputs/visuals/1년차 마케팅 예산 배분.html
