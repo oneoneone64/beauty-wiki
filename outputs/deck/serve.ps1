@@ -4,7 +4,7 @@ param([int]$Port = 8000)
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 # Only the deck folder and the images it uses are served.
-$allowed = @((Join-Path $root 'outputs\deck\'), (Join-Path $root 'raw\images\'))
+$allowed = @((Join-Path $root 'outputs\deck\'), (Join-Path $root 'outputs\visuals\'), (Join-Path $root 'raw\images\'))
 $types = @{ '.html' = 'text/html; charset=utf-8'; '.png' = 'image/png'; '.jpg' = 'image/jpeg' }
 
 $listener = New-Object System.Net.HttpListener
